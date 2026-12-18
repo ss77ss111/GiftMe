@@ -1,0 +1,916 @@
+:root {
+    --background: #faf8f3;
+    --cream: #fffdf9;
+    --wine: #8d2537;
+    --red: #b73549;
+    --dark: #302326;
+    --muted: #9a8580;
+    --gold: #b99a69;
+    --border: rgba(139, 75, 74, 0.13);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    color: var(--dark);
+    background:
+        radial-gradient(ellipse at 12% 15%, rgba(237, 211, 199, 0.25), transparent 34%),
+        radial-gradient(ellipse at 85% 75%, rgba(230, 202, 190, 0.22), transparent 35%),
+        #faf8f3;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Фоновое свечение /
+
+.background-glow {
+    position: fixed;
+    width: 650px;
+    height: 650px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255,255,255,0.8), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: glowMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+    from {
+        transform: translate(-55%, -48%) scale(0.9);
+    }
+    to {
+        transform: translate(-45%, -52%) scale(1.15);
+    }
+}
+
+/ Декоративные окружности /
+
+.background-orbit {
+    position: fixed;
+    border: 1px solid rgba(169, 123, 105, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.orbit-one {
+    width: 550px;
+    height: 550px;
+    top: 110px;
+    left: -300px;
+}
+
+.orbit-two {
+    width: 700px;
+    height: 700px;
+    right: -400px;
+    bottom: -250px;
+}
+
+/ Декоративные звёздочки /
+
+.decorative-star {
+    position: fixed;
+    color: rgba(159, 104, 85, 0.45);
+    font-size: 24px;
+    pointer-events: none;
+    animation: starFloat 5s ease-in-out infinite;
+    z-index: 1;
+}
+
+.star-one {
+    top: 22%;
+    left: 8%;
+}
+
+.star-two {
+    top: 70%;
+    left: 46%;
+    font-size: 15px;
+    animation-delay: 1s;
+}
+
+.star-three {
+    top: 18%;
+    right: 9%;
+    animation-delay: 2s;
+}
+
+.star-four {
+    bottom: 13%;
+    right: 18%;
+    font-size: 17px;
+    animation-delay: 3s;
+}
+
+@keyframes starFloat {
+    0%, 100% {
+        opacity: 0.4;
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-12px) rotate(25deg);
+    }
+}
+
+
+/ Лепестки роз /
+
+.petals {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.petal {
+    position: absolute;
+    top: -50px;
+    width: 15px;
+    height: 23px;
+    border-radius: 80% 10% 70% 20%;
+    background: linear-gradient(135deg, #c94b59, #8e172b 75%);
+    opacity: 0.75;
+    filter: drop-shadow(0 3px 4px rgba(111, 28, 43, 0.15));
+    animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+    0% {
+        transform: translate3d(0, -50px, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.75;
+    }
+
+    50% {
+        transform: translate3d(65px, 50vh, 0) rotate(220deg);
+    }
+
+    90% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate3d(-35px, 110vh, 0) rotate(520deg);
+        opacity: 0;
+    }
+}
+
+
+/ Шапка /
+
+.header {
+    height: 95px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid rgba(145, 105, 88, 0.12);
+    animation: appearDown 0.9s ease both;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--dark);
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.logo-symbol {
+    width: 37px;
+    height: 37px;
+    border: 1px solid var(--gold);
+    color: var(--wine);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 39px;
+}
+
+.nav-link {
+    color: #806f69;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--wine);
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--wine);
+}
+
+.login-button {
+    padding: 12px 23px;
+    border: 1px solid rgba(141, 37, 55, 0.35);
+    background: transparent;
+    color: var(--wine);
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-button span {
+    margin-left: 9px;
+}
+
+.login-button:hover {
+    background: var(--wine);
+    color: white;
+}
+
+
+/ Основная область /
+
+.main-content {
+    width: 84%;
+    max-width: 1350px;
+    min-height: calc(100vh - 165px);
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 65px;
+    position: relative;
+    z-index: 3;
+    padding: 55px 0 70px;
+}
+
+
+/ Левая часть /
+
+.intro {
+    flex: 1;
+    max-width: 620px;
+    animation: appearLeft 1s ease both;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.eyebrow-line {
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(90px, 10vw, 145px);
+    font-weight: 500;
+    letter-spacing: -9px;
+    line-height: 1;
+    color: #38282a;
+    position: relative;
+}
+
+h1 span:first-child {
+    color: var(--wine);
+}
+
+.title-sparkle {
+    position: absolute;
+    top: 5px;
+    margin-left: 12px;
+    font-family: serif;
+    font-size: 27px;
+    color: var(--gold);
+    letter-spacing: 0;
+    animation: sparkle 3s infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.8) rotate(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(30deg);
+    }
+}
+
+.title-decoration {
+    width: 105px;
+    height: 2px;
+    margin: 28px 0;
+    background: linear-gradient(to right, var(--wine), transparent);
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 37px;
+    line-height: 1.2;
+    color: #493536;
+}
+
+.subtitle span {
+    color: var(--wine);
+    font-style: italic;
+}
+
+.description {
+    margin-top: 21px;
+    max-width: 390px;
+    color: #93817c;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.main-button {
+    margin-top: 31px;
+    padding: 16px 25px;
+    border: none;
+    border-radius: 5px;
+    background: linear-gradient(110deg, #792334, #a52e43);
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(125, 35, 53, 0.17);
+    transition: 0.3s;
+}
+
+.main-button span {
+    margin-left: 22px;
+    font-size: 17px;
+}
+
+.main-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(125, 35, 53, 0.25);
+}
+
+
+/ Карточки /
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 58px;
+}
+
+.feature-card {
+    min-height: 105px;
+    padding: 17px 9px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: rgba(255, 253, 249, 0.68);
+    backdrop-filter: blur(8px);
+    transition: 0.35s;
+    animation: cardAppear 0.8s ease both;
+}
+
+.feature-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.feature-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.feature-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(141, 37, 55, 0.4);
+    box-shadow: 0 12px 30px rgba(95, 50, 45, 0.08);
+}
+
+.feature-icon {
+    color: var(--wine);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.feature-card p {
+    color: #776560;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.bottom-note {
+    margin-top: 30px;
+    color: #b09a87;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.bottom-note span {
+    color: var(--wine);
+    margin-right: 8px;
+}
+
+
+/ Окошко ИИ /
+
+.chat-window {
+    position: relative;
+    flex: 0 0 390px;
+    max-width: 390px;
+    min-height: 475px;
+    overflow: hidden;
+    border: 1px solid rgba(151, 105, 92, 0.2);
+    border-radius: 22px;
+    background: rgba(255, 253, 249, 0.94);
+    box-shadow:
+        0 25px 70px rgba(91, 52, 48, 0.11),
+        0 3px 10px rgba(91, 52, 48, 0.04);
+    backdrop-filter: blur(15px);
+    animation: chatAppear 1s ease both;
+}
+
+.chat-top-decoration {
+    position: absolute;
+    height: 3px;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    background: linear-gradient(to right, transparent, var(--gold), var(--wine), var(--gold), transparent);
+}
+
+.chat-header {
+    min-height: 88px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(115deg, #722436, #963448);
+    color: white;
+}
+
+.assistant-avatar {
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #f0d7b1;
+    position: relative;
+}
+
+.online-dot {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #b7d4a0;
+    border: 2px solid #813044;
+    border-radius: 50%;
+    bottom: 0;
+    right: 0;
+}
+
+.assistant-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 17px;
+}
+
+.assistant-info p {
+    margin-top: 4px;
+    color: rgba(255,255,255,0.7);
+    font-size: 10px;
+}
+
+.assistant-status {
+    margin-left: auto;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.75);
+}
+
+.assistant-status span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 4px;
+    background: #b8d5a0;
+    border-radius: 50%;
+}
+
+.minimize-button {
+    width: 25px;
+    height: 25px;
+    margin-left: 5px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.chat-content {
+    padding: 22px 21px 16px;
+}
+
+.chat-label {
+    color: #ad9686;
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+
+.chat-label span {
+    color: var(--wine);
+    margin-right: 5px;
+}
+
+.chat-messages {
+    height: 205px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #d7b9ac;
+    border-radius: 5px;
+}
+
+.message {
+    padding: 15px;
+    max-width: 95%;
+    border-radius: 5px 15px 15px 15px;
+    font-size: 11px;
+    line-height: 1.8;
+    animation: messageAppear 0.35s ease both;
+}
+
+.bot-message {
+    background: #f5eee8;
+    color: #604d49;
+    border-left: 2px solid #a43b4d;
+}
+
+.user-message {
+    margin: 12px 0 12px auto;
+    background: #873044;
+    color: white;
+    border-radius: 15px 5px 15px 15px;
+}
+
+.message-time {
+    display: block;
+    margin-bottom: 7px;
+    color: #a28a7b;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.user-message .message-time {
+    color: rgba(255,255,255,0.65);
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 13px 0;
+}
+
+.suggestions > span {
+    width: 100%;
+    color: #a08b81;
+    font-size: 9px;
+}
+
+.suggestion {
+    padding: 7px 10px;
+    border: 1px solid rgba(141, 37, 55, 0.2);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--wine);
+    font-family: inherit;
+    font-size: 9px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.suggestion:hover {
+    background: #873044;
+    color: white;
+}
+
+.chat-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 7px 7px 13px;
+    border: 1px solid rgba(141, 37, 55, 0.18);
+    border-radius: 9px;
+    background: white;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    color: #55413e;
+    background: transparent;
+    font-family: inherit;
+    font-size: 10px;
+}
+
+.chat-input input::placeholder {
+    color: #b6a49a;
+}
+
+.send-button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 7px;
+    background: var(--wine);
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.send-button:hover {
+    background: #b13d50;
+    transform: translateY(-2px);
+}
+
+.chat-footer {
+    margin-top: 14px;
+    text-align: center;
+    color: #b4a195;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.chat-footer span {
+    color: var(--wine);
+    margin-right: 5px;
+}
+
+
+/ Нижняя строка /
+
+.page-bottom {
+    width: 84%;
+    max-width: 1350px;
+    margin: auto;
+    padding: 20px 0;
+    border-top: 1px solid rgba(145, 105, 88, 0.13);
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 3;
+    color: #aa9588;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.bottom-center {
+    color: #b7a08e;
+}
+
+
+/ Кнопка прокрутки /
+
+.scroll-down {
+    display: none;
+}
+
+
+/ Анимации появления /
+
+@keyframes appearDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes appearLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes chatAppear {
+    from {
+        opacity: 0;
+        transform: translateX(35px) translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/ Адаптация для планшетов и телефонов */
+
+@media (max-width: 1050px) {
+
+    .main-content {
+        width: 90%;
+        gap: 30px;
+    }
+
+    .chat-window {
+        flex-basis: 350px;
+    }
+
+    .navigation {
+        gap: 20px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+
+    .header {
+        height: 75px;
+        padding: 0 5%;
+    }
+
+    .navigation {
+        display: none;
+    }
+
+    .main-content {
+        width: 88%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 65px;
+        gap: 45px;
+    }
+
+    .intro {
+        max-width: none;
+    }
+
+    h1 {
+        font-size: 95px;
+    }
+
+    .subtitle {
+        font-size: 31px;
+    }
+
+    .chat-window {
+        width: 100%;
+        max-width: none;
+        flex-basis: auto;
+    }
+
+    .features {
+        margin-top: 38px;
+    }
+
+    .page-bottom {
+        width: 88%;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .bottom-center {
+        display: none;
+    }
+
+    .decorative-star {
+        opacity: 0.5;
+    }
+}
+
+@media (max-width: 420px) {
+
+    h1 {
+        font-size: 75px;
+        letter-spacing: -5px;
+    }
+
+    .subtitle {
+        font-size: 27px;
+    }
+
+    .features {
+        gap: 8px;
+    }
+
+    .feature-card {
+        min-height: 95px;
+    }
+
+    .chat-header {
+        padding: 15px;
+    }
+
+    .assistant-status {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

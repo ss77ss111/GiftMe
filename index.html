@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiftMe — искусство дарить</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cream: #faf8f3;
+    --wine: #762638;
+    --red: #ad4051;
+    --dark: #302326;
+    --gold: #b69a70;
+    --muted: #82777a;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 10% 15%, rgba(181, 75, 91, .09), transparent 35%),
+        radial-gradient(ellipse at 85% 70%, rgba(190, 155, 116, .12), transparent 35%),
+        #faf8f3;
+}
+
+.petals {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.petal {
+    position: absolute;
+    top: -50px;
+    width: 13px;
+    height: 20px;
+    border-radius: 80% 10% 80% 10%;
+    background: linear-gradient(135deg, #c45a68, #762638);
+    opacity: .35;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translate3d(0, -50px, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(60px, 55vh, 0) rotate(180deg);
+    }
+    100% {
+        transform: translate3d(-30px, 110vh, 0) rotate(360deg);
+    }
+}
+
+header {
+    max-width: 1250px;
+    margin: auto;
+    padding: 27px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(118, 38, 56, .12);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--wine);
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 34px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #67575a;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+.login {
+    padding: 11px 22px;
+    border: 1px solid rgba(118, 38, 56, .35);
+    border-radius: 30px;
+    color: var(--wine);
+    text-decoration: none;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.login:hover {
+    background: var(--wine);
+    color: white;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 75px 35px 40px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 9vw, 115px);
+    line-height: .98;
+    letter-spacing: -5px;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+h1 span {
+    color: var(--wine);
+}
+
+.hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    line-height: 1.4;
+    margin-top: 25px;
+    max-width: 470px;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 460px;
+    margin-top: 17px;
+}
+
+.main-button {
+    display: inline-flex;
+    margin-top: 32px;
+    padding: 16px 27px;
+    background: var(--wine);
+    color: white;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+    box-shadow: 0 10px 25px rgba(118, 38, 56, .15);
+}
+
+.main-button:hover {
+    background: #4e1927;
+    transform: translateY(-3px);
+}
+
+.hero-decoration {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.decorative-circle {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    border: 1px solid rgba(118, 38, 56, .2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.decorative-circle::before {
+    content: "";
+    position: absolute;
+    width: 285px;
+    height: 285px;
+    border-radius: 50%;
+    border: 1px solid rgba(182, 154, 112, .4);
+}
+
+.flower {
+    font-size: 155px;
+    filter: drop-shadow(0 15px 20px rgba(118, 38, 56, .15));
+    animation: flowerFloat 5s ease-in-out infinite;
+}
+
+@keyframes flowerFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.small-star {
+    position: absolute;
+    color: var(--gold);
+    font-size: 28px;
+}
+
+.star-one {
+    top: 45px;
+    right: 35px;
+}
+
+.star-two {
+    bottom: 55px;
+    left: 30px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 95px;
+}
+
+.feature {
+    padding: 27px 22px;
+    border: 1px solid rgba(118, 38, 56, .13);
+    border-radius: 15px;
+    background: rgba(255, 253, 249, .7);
+    transition: .3s;
+}
+
+.feature:hover {
+    transform: translateY(-6px);
+    border-color: rgba(118, 38, 56, .4);
+    box-shadow: 0 15px 35px rgba(60, 30, 35, .06);
+}
+
+.feature-icon {
+    color: var(--red);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 17px;
+}
+
+.feature h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 9px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.section-label {
+    text-align: center;
+    margin-top: 100px;
+    color: var(--red);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.chat-section {
+    max-width: 650px;
+    margin: 25px auto 80px;
+}
+
+.chat {
+    border: 1px solid rgba(118, 38, 56, .17);
+    border-radius: 19px;
+    overflow: hidden;
+    background: #fffdfa;
+    box-shadow: 0 20px 60px rgba(72, 39, 43, .09);
+}
+
+.chat-header {
+    background: var(--wine);
+    color: white;
+    padding: 20px 23px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
+
+.chat-status {
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: .75;
+    margin-top: 5px;
+}
+
+.chat-online {
+    width: 9px;
+    height: 9px;
+    background: #c9d9a8;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #c9d9a8;
+}
+
+.chat-body {
+    padding: 23px;
+}
+
+.messages {
+    min-height: 125px;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.message {
+    width: fit-content;
+    max-width: 90%;
+    padding: 13px 16px;
+    margin-bottom: 13px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.bot {
+    background: #f5f0eb;
+    color: #49393c;
+    border-bottom-left-radius: 3px;
+}
+
+.user {
+    background: var(--wine);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 3px;
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.suggestions button {
+    background: transparent;
+    border: 1px solid rgba(118, 38, 56, .25);
+    border-radius: 20px;
+    padding: 9px 13px;
+    color: var(--wine);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.suggestions button:hover {
+    background: var(--wine);
+    color: white;
+}
+
+.chat-form {
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #eee7e2;
+    padding-top: 15px;
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: #f7f4f0;
+    padding: 14px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.chat-form button {
+    width: 45px;
+    border: none;
+    border-radius: 9px;
+    background: var(--wine);
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.chat-form button:hover {
+    background: var(--red);
+}
+
+footer {
+    border-top: 1px solid rgba(118, 38, 56, .13);
+    padding: 25px;
+    text-align: center;
+    color: #94878a;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 850px) {
+    header {
+        padding: 20px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    main {
+        padding: 55px 25px 30px;
+    }
+
+    .hero {
+        gap: 20px;
+    }
+
+    .decorative-circle {
+        width: 270px;
+        height: 270px;
+    }
+
+    .decorative-circle::before {
+        width: 220px;
+        height: 220px;
+    }
+
+    .flower {
+        font-size: 115px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-decoration {
+        min-height: 280px;
+    }
+
+    h1 {
+        font-size: 75px;
+    }
+
+    .features {
+        margin-top: 50px;
+    }
+
+    .feature {
+        padding: 20px 15px;
+    }
+
+    .chat-section {
+        margin-top: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="petals" id="petals"></div>
+
+<header>
+    <a href="#" class="logo">Gift<span>Me.</span></a>
+
+    <nav>
+        <a href="#">Главная</a>
+        <a href="#features">Возможности</a>
+        <a href="#assistant">ИИ-помощник</a>
+        <a href="#about">О проекте</a>
+    </nav>
+
+    <a href="#assistant" class="login">Попробовать ↗</a>
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div>
+        <div class="eyebrow">THE ART OF GIVING · EST. 2026</div>
+
+        <h1>Gift<span>Me</span><br>✧</h1>
+
+        <div class="hero-subtitle">
+            Подарки, которые говорят больше тысячи слов.
+        </div>
+
+        <p class="hero-description">
+            Находите особенные идеи подарков, созданные с учётом
+            интересов человека, повода и индивидуальных предпочтений.
+            Пусть каждый подарок становится маленькой историей.
+        </p>
+
+        <a href="#assistant" class="main-button">
+            Найти идеальный подарок  ↗
+        </a>
+    </div>
+
+    <div class="hero-decoration">
+        <div class="decorative-circle">
+            <div class="flower">🌹</div>
+        </div>
+        <span class="small-star star-one">✧</span>
+        <span class="small-star star-two">✦</span>
+    </div>
+
+</section>
+
+<section class="features" id="features">
+
+    <div class="feature">
+        <div class="feature-icon">✧</div>
+        <h3>Умный подбор</h3>
+        <p>Идеи подарков с учётом индивидуальных предпочтений.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">♡</div>
+        <h3>Для любого повода</h3>
+        <p>Особенные решения для важных дат и событий.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">◇</div>
+        <h3>Персональные идеи</h3>
+        <p>Рекомендации, которые учитывают характер человека.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">⌁</div>
+        <h3>Быстро и удобно</h3>
+        <p>Поиск вдохновения без долгих раздумий.</p>
+    </div>
+
+</section>
+
+<div class="section-label" id="assistant">
+    ✦ MAKE EVERY MOMENT SPECIAL ✦
+</div>
+
+<section class="chat-section">
+
+    <div class="chat">
+
+        <div class="chat-header">
+            <div>
+                <div class="chat-title">GiftMe AI</div>
+                <div class="chat-status">ВАШ ПЕРСОНАЛЬНЫЙ ПОМОЩНИК</div>
+            </div>
+            <div class="chat-online"></div>
+        </div>
+
+        <div class="chat-body">
+
+            <div class="messages" id="messages">
+                <div class="message bot">
+                    <b>GIFTME ASSISTANT</b><br><br>
+                    Привет! ✨ Я помогу найти подарок, который действительно
+                    порадует. Расскажи, для кого и по какому поводу ты его ищешь.
+                </div>
+            </div>
+
+            <div class="suggestions">
+                <button type="button" data-text="Подбери подарок для девушки">Для девушки</button>
+                <button type="button" data-text="Подбери подарок для мамы">Для мамы</button>
+                <button type="button" data-text="Подбери подарок для парня">Для парня</button>
+                <button type="button" data-text="Предложи необычные подарки">Необычные идеи</button>
+            </div>
+
+            <form class="chat-form" id="chatForm">
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Напишите свой запрос..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit">➤</button>
+            </form>
+
+        </div>
+    </div>
+
+</section>
+
+</main>
+
+<footer id="about">
+    ✧ MADE WITH CARE BY GIFTME ✧
+    <br><br>
+    GIFTME © 2026 · THE ART OF THOUGHTFUL GIVING
+</footer>
+
+<script>
+const petalsContainer = document.getElementById('petals');
+
+if (petalsContainer) {
+    for (let i = 0; i < 32; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.animationDuration = (9 + Math.random() * 13) + 's';
+        petal.style.animationDelay = (-Math.random() * 20) + 's';
+        petal.style.opacity = (0.15 + Math.random() * 0.3);
+        petal.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+
+        petalsContainer.appendChild(petal);
+    }
+}
+
+const messages = document.getElementById('messages');
+const form = document.getElementById('chatForm');
+const input = document.getElementById('userInput');
+
+let giftProfile = {};
+
+function addMessage(text, type) {
+    const message = document.createElement('div');
+    message.className = 'message ' + type;
+    message.textContent = text;
+
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+async function sendMessage(text) {
+    const question = text.trim();
+
+    if (!question) return;
+
+    addMessage(question, 'user');
+    input.value = '';
+    input.disabled = true;
+
+    const loading = document.createElement('div');
+    loading.className = 'message bot';
+    loading.textContent = 'Подбираю идеи для тебя...';
+    messages.appendChild(loading);
+
+    try {
+        const response = await fetch('api.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                message: question,
+                profile: giftProfile
+            })
+        });
+
+        const data = await response.json();
+
+        loading.remove();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Ошибка сервера');
+        }
+
+        giftProfile = data.profile || {};
+        addMessage(data.message, 'bot');
+
+    } catch (error) {
+        loading.remove();
+        addMessage(
+            'Не удалось связаться с помощником. Попробуй ещё раз.',
+            'bot'
+        );
+        console.error(error);
+    } finally {
+        input.disabled = false;
+        input.focus();
+    }
+}
+
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    sendMessage(input.value);
+});
+
+document.querySelectorAll('.suggestions button').forEach(button => {
+    button.addEventListener('click', function() {
+        sendMessage(this.dataset.text);
+    });
+});
+</script>
+
+</body>
+</html>
